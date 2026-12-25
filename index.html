@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<title>毕业照拍摄邀请函 · 想和你合个影</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231C392F'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23EBCB93'%3E%E5%90%AF%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --cream-0:#FFFBF2;
+    --cream-1:#FBF4E6;
+    --cream-2:#F3EAD6;
+    --paper:#FCF7EA;
+    --ink:#1C392F;
+    --ink-2:#3B5449;
+    --ink-3:#6E7F76;
+    --gold:#8D6A36;
+    --gold-2:#C39A5B;
+    --gold-3:#E3C083;
+    --rose:#E8A9A4;
+    --rose-soft:#F6D9D5;
+    --seal-red:#B2503F;
+    --serif:"STZhongsong","华文中宋","Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+    --shadow-paper:0 24px 48px -26px rgba(28,57,47,.42), 0 2px 8px rgba(28,57,47,.06);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;color:var(--ink);font-family:var(--sans);
+    background:
+      radial-gradient(120% 60% at 50% 0%, #FFF9EE 0%, rgba(255,249,238,0) 60%),
+      radial-gradient(90% 50% at 50% 100%, #EFE2C8 0%, rgba(239,226,200,0) 65%),
+      var(--cream-2);
+    -webkit-font-smoothing:antialiased;
+  }
+  body:not(.opened){overflow:hidden;}
+  button{font-family:inherit;border:none;background:none;cursor:pointer;color:inherit;padding:0;}
+  input{font-family:inherit;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+
+  /* ---------- 封面：信封 ---------- */
+  .cover{
+    position:fixed;inset:0;z-index:60;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:22px 18px;overflow-y:auto;overflow-x:hidden;
+    background:
+      radial-gradient(120% 70% at 50% 0%, #FFFAF0 0%, rgba(255,250,240,0) 62%),
+      radial-gradient(100% 60% at 50% 100%, #EADBBE 0%, rgba(234,219,190,0) 68%),
+      var(--cream-2);
+    transition:opacity .7s ease, transform .85s cubic-bezier(.22,.8,.3,1), visibility 0s linear .85s;
+  }
+  .cover.opened{opacity:0;transform:translateY(-48px) scale(.94);pointer-events:none;visibility:hidden;}
+  .cover-head{
+    font-family:var(--serif);font-size:11px;letter-spacing:.42em;color:var(--gold);
+    margin-bottom:18px;text-align:center;text-indent:.42em;
+  }
+  .envelope{
+    position:relative;width:min(340px,92vw);
+    background:linear-gradient(178deg,#FFFEF9 0%,#FBF5E7 55%,#F7EFDD 100%);
+    border-radius:4px;padding:38px 26px 30px;
+    box-shadow:0 30px 60px -30px rgba(28,57,47,.5), 0 4px 14px rgba(28,57,47,.08), inset 0 0 0 1px rgba(141,106,54,.28);
+    overflow:hidden;
+  }
+  .envelope::before{content:"";position:absolute;inset:9px;border:1px solid rgba(195,154,91,.6);border-radius:2px;pointer-events:none;}
+  .envelope::after{content:"";position:absolute;inset:13px;border:1px solid rgba(195,154,91,.28);border-radius:1px;pointer-events:none;}
+  .sprig{position:absolute;width:86px;height:86px;pointer-events:none;z-index:1;opacity:.95;}
+  .sprig.tl{top:8px;left:8px;}
+  .sprig.br{bottom:8px;right:8px;transform:rotate(180deg);}
+  .env-inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;}
+  .crest{width:58px;height:58px;display:block;filter:drop-shadow(0 6px 10px rgba(28,57,47,.28));}
+  .env-kicker{font-family:var(--serif);font-size:11px;letter-spacing:.4em;color:var(--gold);margin-top:14px;text-indent:.4em;}
+  .env-title{font-family:var(--serif);font-weight:700;font-size:29px;letter-spacing:.12em;margin:10px 0 0;color:var(--ink);text-indent:.12em;line-height:1.3;}
+  .env-sub{font-family:var(--serif);font-size:13px;letter-spacing:.32em;color:var(--gold);margin-top:9px;text-indent:.32em;}
+  .env-divider{width:150px;height:10px;margin:18px auto 0;display:block;opacity:.95;}
+  .to-line{display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:26px;font-family:var(--serif);color:var(--ink);}
+  .to-line .to-label{font-size:15px;color:var(--gold);letter-spacing:.1em;}
+  .to-line input{
+    width:132px;border:none;border-bottom:1px dashed rgba(141,106,54,.75);background:transparent;
+    text-align:center;font-family:var(--serif);font-size:21px;font-weight:700;color:var(--ink);
+    padding:2px 4px 4px;outline:none;letter-spacing:.05em;border-radius:0;
+  }
+  .to-line input::placeholder{color:#B9AD96;font-weight:400;font-size:15px;letter-spacing:.08em;}
+  .to-line input:focus{border-bottom-color:var(--gold);}
+  .to-line .to-suffix{font-size:17px;letter-spacing:.06em;}
+  .env-tip{font-size:11px;color:var(--ink-3);margin-top:10px;letter-spacing:.06em;}
+  .linkish{font-size:11.5px;color:var(--gold);text-decoration:underline;text-underline-offset:3px;margin-top:6px;letter-spacing:.04em;}
+
+  .seal-wrap{position:relative;margin-top:26px;display:flex;flex-direction:column;align-items:center;}
+  .seal{position:relative;width:112px;height:112px;touch-action:none;user-select:none;-webkit-user-select:none;outline:none;}
+  .seal:focus-visible .seal-face{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--gold),inset 0 0 0 2px var(--ink),inset 0 0 0 3.5px rgba(227,192,131,.85),inset 0 6px 14px rgba(0,0,0,.35);}
+  .seal-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none;}
+  .ring-track{fill:none;stroke:rgba(195,154,91,.28);stroke-width:2.5;}
+  .ring-prog{fill:none;stroke:var(--gold-2);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:351.86;stroke-dashoffset:351.86;}
+  .seal-face{
+    position:absolute;inset:12px;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 34% 28%, #2F5747 0%, #214235 46%, #152E25 100%);
+    box-shadow:inset 0 0 0 2px #1C392F, inset 0 0 0 3.5px rgba(227,192,131,.8), inset 0 8px 16px rgba(0,0,0,.38), 0 12px 20px -8px rgba(28,57,47,.6);
+    transition:transform .22s ease;
+    will-change:transform;
+  }
+  .seal-face::before{content:"";position:absolute;inset:8px;border-radius:50%;border:1px dashed rgba(227,192,131,.55);}
+  .seal-char{font-family:var(--serif);font-size:32px;font-weight:700;color:#EBCB93;line-height:1;text-shadow:0 1px 0 rgba(0,0,0,.4);}
+  .seal-year{font-family:var(--serif);font-size:8.5px;letter-spacing:.28em;color:rgba(235,203,147,.85);margin-top:4px;text-indent:.28em;}
+  .seal.holding .seal-face{transform:scale(.93);}
+  .seal.done .seal-face{transform:scale(1.06);}
+  .seal-hint{margin-top:12px;font-size:12px;color:var(--gold);letter-spacing:.14em;text-indent:.14em;transition:color .2s;}
+  .seal.holding + .seal-hint{color:var(--ink);}
+  .cover-foot{margin-top:18px;font-size:11px;color:var(--ink-3);letter-spacing:.12em;text-align:center;}
+  .petal{position:absolute;pointer-events:none;opacity:.55;animation:drift 9s ease-in-out infinite;}
+  .petal.p1{left:7%;top:16%;width:20px;animation-delay:-2s;}
+  .petal.p2{right:8%;top:26%;width:15px;animation-delay:-5s;}
+  .petal.p3{left:13%;bottom:14%;width:16px;animation-delay:-7s;}
+  @keyframes drift{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-16px) rotate(14deg);}}
+
+  /* ---------- 信纸 ---------- */
+  .letter{
+    max-width:440px;margin:0 auto;padding:20px 16px 60px;
+    opacity:0;transform:translateY(30px);
+    transition:opacity .8s ease .15s, transform .8s cubic-bezier(.2,.8,.2,1) .15s;
+  }
+  body.opened .letter{opacity:1;transform:none;}
+  .paper{
+    position:relative;padding:38px 24px 30px;border-radius:5px;
+    background:linear-gradient(180deg,#FFFEF9 0%,#FCF6E8 60%,#F8F0DD 100%);
+    border:1px solid rgba(141,106,54,.32);
+    box-shadow:var(--shadow-paper);
+  }
+  .paper::before{content:"";position:absolute;inset:8px;border:1px solid rgba(195,154,91,.55);border-radius:2px;pointer-events:none;z-index:1;}
+  .paper > *{position:relative;z-index:2;}
+  .p-corners .sprig{width:72px;height:72px;opacity:.9;}
+  .p-corners .sprig.tl{top:6px;left:6px;}
+  .p-corners .sprig.br{bottom:6px;right:6px;}
+  .kicker{font-family:var(--serif);font-size:10.5px;letter-spacing:.42em;color:var(--gold);text-align:center;text-indent:.42em;}
+  .paper .crest{width:42px;height:42px;margin:12px auto 0;}
+  .paper h1{
+    font-family:var(--serif);font-weight:700;font-size:30px;letter-spacing:.14em;text-indent:.14em;
+    text-align:center;color:var(--ink);margin:14px 0 0;line-height:1.35;
+  }
+  .subtitle{font-family:var(--serif);font-size:13px;letter-spacing:.34em;text-indent:.34em;color:var(--gold);text-align:center;margin-top:10px;}
+  .orn{display:block;width:170px;height:10px;margin:20px auto 24px;}
+  .greet{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:.02em;margin:0 0 14px;}
+  .paper p.body{font-family:var(--serif);font-size:16.5px;line-height:2.02;color:var(--ink-2);margin:0 0 16px;text-align:justify;letter-spacing:.01em;}
+  .paper .sign{margin-top:26px;text-align:right;font-family:var(--serif);color:var(--ink);}
+  .sign .s1{font-size:15.5px;letter-spacing:.04em;}
+  .sign .s2{font-size:19px;font-weight:700;letter-spacing:.08em;margin-top:4px;}
+  .sign .s3{font-size:12.5px;color:var(--ink-3);letter-spacing:.08em;margin-top:8px;}
+
+  /* 活动信息卡 */
+  .info-card{
+    margin:24px 0 22px;border:1px solid rgba(141,106,54,.4);border-radius:14px;overflow:hidden;
+    background:rgba(255,253,246,.92);
+    box-shadow:0 10px 22px -16px rgba(28,57,47,.35);
+  }
+  .cd-bar{
+    display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+    background:linear-gradient(135deg,#21443A 0%,#183127 100%);
+    color:#F4E7CC;padding:11px 12px;font-family:var(--serif);font-size:13px;letter-spacing:.08em;
+  }
+  .cd-bar .cd-label{opacity:.82;font-size:12px;}
+  .cd-bar .cd-num{font-variant-numeric:tabular-nums;font-weight:700;font-size:15px;color:#F1D49A;letter-spacing:.04em;}
+  .cd-bar .cd-live{font-size:13px;color:#F1D49A;letter-spacing:.06em;}
+  .info-row{display:flex;align-items:center;gap:13px;padding:15px 16px;text-align:left;}
+  .info-row + .info-row{border-top:1px dashed rgba(141,106,54,.35);}
+  .info-ico{
+    flex:0 0 38px;width:38px;height:38px;border-radius:50%;
+    border:1.5px solid var(--gold-2);display:flex;align-items:center;justify-content:center;color:var(--gold);
+    background:radial-gradient(circle at 35% 30%,#FFFDF7,#F6EBD4);
+  }
+  .info-ico svg{width:18px;height:18px;display:block;}
+  .info-txt{min-width:0;display:block;}
+  .info-label{display:block;font-family:var(--serif);font-size:12px;color:var(--gold);letter-spacing:.22em;margin-bottom:3px;}
+  .info-val{display:block;font-family:var(--serif);font-weight:700;font-size:16px;color:var(--ink);line-height:1.45;letter-spacing:.02em;}
+
+  /* 通用按钮 */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:0 24px;border-radius:999px;font-size:15px;font-weight:600;letter-spacing:.1em;
+    transition:transform .15s ease, box-shadow .2s ease, background .2s ease, opacity .2s;
+    user-select:none;-webkit-user-select:none;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn:disabled{opacity:.55;}
+  .btn-primary{
+    background:linear-gradient(135deg,#25493E 0%,#1C392F 100%);color:#F6E9CE;
+    box-shadow:0 12px 22px -12px rgba(28,57,47,.75), inset 0 0 0 1px rgba(227,192,131,.35);
+  }
+  .btn-primary:hover{box-shadow:0 14px 26px -10px rgba(28,57,47,.6), inset 0 0 0 1px rgba(227,192,131,.55);}
+  .btn-ghost{
+    background:rgba(255,253,246,.7);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(141,106,54,.5);
+  }
+  .btn-block{width:100%;}
+  .actions{display:flex;flex-direction:column;gap:10px;margin-top:22px;}
+  .actions .btn{width:100%;}
+
+  /* ---------- 区块通用 ---------- */
+  .block{margin-top:22px;padding:30px 22px 26px;border-radius:5px;position:relative;
+    background:linear-gradient(180deg,#FFFEF9 0%,#FBF5E6 100%);
+    border:1px solid rgba(141,106,54,.32);box-shadow:var(--shadow-paper);}
+  .block .kicker{text-align:left;text-indent:0;letter-spacing:.3em;}
+  .block h2{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:.1em;color:var(--ink);margin:8px 0 0;}
+  .block .lead{font-size:13.5px;line-height:1.9;color:var(--ink-3);margin:8px 0 0;letter-spacing:.02em;}
+  .block .orn{width:130px;margin:16px 0 18px;}
+
+  /* ---------- 背面：毕业合影上上签（刮刮卡） ---------- */
+  .scratch-wrap{display:flex;justify-content:center;margin-top:4px;}
+  .scratch-card{
+    position:relative;width:100%;max-width:300px;height:352px;border-radius:14px;overflow:hidden;
+    background:linear-gradient(180deg,#FFFEF9 0%,#FBF3E1 58%,#F6E9CF 100%);
+    border:1px solid rgba(141,106,54,.55);
+    box-shadow:0 20px 36px -22px rgba(28,57,47,.55), 0 2px 6px rgba(28,57,47,.06);
+  }
+  .scratch-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(195,154,91,.55);border-radius:8px;pointer-events:none;z-index:4;}
+  .scratch-result{
+    position:absolute;inset:0;z-index:1;padding:34px 24px 26px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  }
+  .sc-seal{
+    position:absolute;top:15px;right:15px;width:46px;height:46px;border-radius:50%;
+    border:1.8px solid var(--seal-red);color:var(--seal-red);display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-weight:700;font-size:11px;letter-spacing:.02em;line-height:1.3;
+    transform:rotate(12deg);opacity:.9;background:rgba(255,251,242,.72);box-shadow:inset 0 0 0 1.5px rgba(178,80,63,.16);
+  }
+  .sc-kicker{font-family:var(--serif);font-size:10.5px;letter-spacing:.26em;color:var(--gold);text-indent:.26em;line-height:1.5;}
+  .sc-seat{font-family:var(--serif);font-weight:700;font-size:22.5px;letter-spacing:.08em;color:var(--ink);margin-top:10px;line-height:1.35;}
+  .sc-note{font-size:11.5px;color:var(--ink-3);margin-top:5px;letter-spacing:.03em;line-height:1.6;}
+  .sc-title{font-family:var(--serif);font-weight:700;font-size:27px;letter-spacing:.08em;color:var(--ink);margin-top:8px;line-height:1.3;}
+  .sc-line{width:54px;height:1px;background:var(--gold-2);margin:11px 0 10px;position:relative;}
+  .sc-line::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;transform:translate(-50%,-50%) rotate(45deg);background:#FFFEF9;border:1px solid var(--gold-2);}
+  .sc-desc{font-family:var(--serif);font-size:13.5px;line-height:1.85;color:var(--ink-2);margin:0;text-align:left;}
+  .sc-foot{font-family:var(--serif);font-size:10.5px;letter-spacing:.16em;color:var(--gold);margin-top:13px;text-indent:.16em;line-height:1.5;}
+  .scratch-cv{
+    position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;border-radius:12px;
+    touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+    transition:opacity .55s ease;
+  }
+  .scratch-cv[hidden]{display:none;}
+  .scratch-cv.gone{opacity:0;}
+  .scratch-shine{
+    position:absolute;inset:0;z-index:3;border-radius:14px;pointer-events:none;
+    background:linear-gradient(112deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.4) 50%,rgba(255,255,255,0) 62%);
+    transform:translateX(-115%);animation:scShine 3.6s ease-in-out 1s infinite;
+  }
+  .scratch-shine.off{display:none;}
+  @keyframes scShine{0%{transform:translateX(-115%);}50%,100%{transform:translateX(115%);}}
+  .scratch-card.revealed .scratch-result{animation:scPop .55s cubic-bezier(.2,.9,.3,1.2);}
+  @keyframes scPop{0%{transform:scale(.94);opacity:.45;}100%{transform:scale(1);opacity:1;}}
+  .scratch-links{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px;}
+  .draw-actions{margin-top:6px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+  .draw-actions[hidden]{display:none;}
+  .draw-actions .btn{flex:0 1 auto;min-height:44px;padding:0 18px;font-size:13.5px;letter-spacing:.06em;}
+  .text-btn{background:none;border:none;font-size:12.5px;color:var(--ink-3);text-decoration:underline;text-underline-offset:3px;padding:6px 4px;letter-spacing:.04em;cursor:pointer;}
+  .text-btn:hover{color:var(--ink);}
+  .text-btn[hidden]{display:none;}
+  .mini{font-size:11.5px;color:var(--ink-3);text-align:center;margin:12px 0 0;letter-spacing:.08em;}
+
+  /* ---------- 赴约回执 ---------- */
+  .rs-name{display:flex;align-items:baseline;gap:8px;margin-top:18px;font-family:var(--serif);color:var(--ink);font-size:15px;}
+  .rs-name input{
+    flex:1;min-width:0;border:none;border-bottom:1px dashed rgba(141,106,54,.75);background:transparent;
+    font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink);padding:2px 2px 5px;outline:none;letter-spacing:.04em;
+  }
+  .rs-name input::placeholder{color:#B9AD96;font-weight:400;font-size:14px;}
+  .rs-choices{display:flex;flex-direction:column;gap:10px;margin-top:20px;}
+  .rs-choices[hidden]{display:none;}
+  .poster{margin-top:20px;text-align:center;}
+  .poster[hidden]{display:none;}
+  .poster img{width:100%;max-width:290px;border-radius:10px;display:block;margin:0 auto;
+    box-shadow:0 18px 34px -18px rgba(28,57,47,.55), 0 0 0 1px rgba(141,106,54,.25);
+    -webkit-touch-callout:default;}
+  .poster-hint{margin:14px 0 0;font-size:12.5px;color:var(--ink-3);letter-spacing:.06em;line-height:1.8;}
+  .poster-hint b{color:var(--ink);font-weight:600;}
+  .poster-actions{display:flex;gap:10px;margin-top:14px;justify-content:center;flex-wrap:wrap;}
+  .poster-actions .btn{min-height:42px;font-size:13.5px;padding:0 18px;letter-spacing:.06em;}
+  .foot{margin-top:26px;text-align:center;font-family:var(--serif);font-size:11.5px;letter-spacing:.2em;color:var(--ink-3);text-indent:.2em;line-height:2;}
+
+  /* ---------- 滚动出现 ---------- */
+  .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1);}
+  .rv.in{opacity:1;transform:none;}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(34px + env(safe-area-inset-bottom));transform:translate(-50%,16px);
+    background:#1C392F;color:#F6E9CE;font-size:13.5px;letter-spacing:.05em;padding:11px 20px;border-radius:999px;
+    box-shadow:0 14px 28px -12px rgba(28,57,47,.7);opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;
+    z-index:99;max-width:86vw;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  @media (max-width:360px){
+    .envelope{padding:30px 18px 24px;}
+    .env-title{font-size:25px;}
+    .paper{padding:32px 18px 26px;}
+    .paper h1{font-size:26px;}
+    .paper p.body{font-size:15.5px;}
+    .block{padding:26px 16px 22px;}
+  }
+  @media (max-height:700px){
+    .cover{padding-top:14px;padding-bottom:14px;}
+    .cover-head{margin-bottom:10px;}
+    .envelope{padding-top:26px;padding-bottom:22px;}
+    .seal-wrap{margin-top:18px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SVG 图形库 ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="crest" viewBox="0 0 64 64">
+      <circle cx="32" cy="32" r="30" fill="#1C392F"/>
+      <circle cx="32" cy="32" r="27" fill="none" stroke="#C39A5B" stroke-width="1.2"/>
+      <circle cx="32" cy="32" r="24.5" fill="none" stroke="#C39A5B" stroke-width=".7" stroke-dasharray="1 3"/>
+      <path d="M17 28 L32 21 L47 28 L32 35 Z" fill="none" stroke="#E3C083" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M23 31.5 V39 C23 39 27 42.5 32 42.5 C37 42.5 41 39 41 39 V31.5" fill="none" stroke="#E3C083" stroke-width="1.7" stroke-linejoin="round"/>
+      <path d="M47 28 V40" stroke="#E3C083" stroke-width="1.7" stroke-linecap="round"/>
+      <circle cx="47" cy="41.8" r="2.2" fill="#E3C083"/>
+    </symbol>
+    <symbol id="orn" viewBox="0 0 200 12">
+      <line x1="6" y1="6" x2="86" y2="6" stroke="#C39A5B" stroke-width="1.1"/>
+      <line x1="114" y1="6" x2="194" y2="6" stroke="#C39A5B" stroke-width="1.1"/>
+      <circle cx="93" cy="6" r="1.3" fill="#C39A5B"/>
+      <circle cx="107" cy="6" r="1.3" fill="#C39A5B"/>
+      <rect x="95.5" y="1.5" width="9" height="9" transform="rotate(45 100 6)" fill="none" stroke="#C39A5B" stroke-width="1.1"/>
+      <circle cx="100" cy="6" r="1.4" fill="#C39A5B"/>
+    </symbol>
+    <symbol id="sprig" viewBox="0 0 120 120">
+      <g fill="none" stroke="#8D6A36" stroke-width="1.2" stroke-linecap="round" opacity=".75">
+        <path d="M4 10 C 30 16, 56 30, 98 40"/>
+        <path d="M26 18 C 36 34, 48 42, 64 46"/>
+        <path d="M56 32 C 62 22, 72 16, 86 12"/>
+      </g>
+      <g fill="#A8BFAF" opacity=".9">
+        <ellipse cx="40" cy="30" rx="10" ry="3.6" transform="rotate(34 40 30)"/>
+        <ellipse cx="72" cy="24" rx="9" ry="3.2" transform="rotate(-30 72 24)"/>
+        <ellipse cx="90" cy="52" rx="9" ry="3.2" transform="rotate(36 90 52)"/>
+        <ellipse cx="12" cy="20" rx="8" ry="3" transform="rotate(46 12 20)"/>
+      </g>
+      <g transform="translate(15,15)">
+        <g fill="#F7DDD9" stroke="#DFA8A3" stroke-width=".8">
+          <ellipse rx="9.5" ry="5.6" transform="rotate(0) translate(0 -5)"/>
+          <ellipse rx="9.5" ry="5.6" transform="rotate(72) translate(0 -5)"/>
+          <ellipse rx="9.5" ry="5.6" transform="rotate(144) translate(0 -5)"/>
+          <ellipse rx="9.5" ry="5.6" transform="rotate(216) translate(0 -5)"/>
+          <ellipse rx="9.5" ry="5.6" transform="rotate(288) translate(0 -5)"/>
+        </g>
+        <circle r="3.2" fill="#C39A5B"/>
+      </g>
+      <g transform="translate(84,10)">
+        <g fill="#F7DDD9" stroke="#DFA8A3" stroke-width=".7">
+          <ellipse rx="6.4" ry="3.8" transform="rotate(0) translate(0 -3.4)"/>
+          <ellipse rx="6.4" ry="3.8" transform="rotate(72) translate(0 -3.4)"/>
+          <ellipse rx="6.4" ry="3.8" transform="rotate(144) translate(0 -3.4)"/>
+          <ellipse rx="6.4" ry="3.8" transform="rotate(216) translate(0 -3.4)"/>
+          <ellipse rx="6.4" ry="3.8" transform="rotate(288) translate(0 -3.4)"/>
+        </g>
+        <circle r="2.2" fill="#C39A5B"/>
+      </g>
+      <circle cx="52" cy="8" r="3.2" fill="#F3CBC7"/>
+      <circle cx="60" cy="13" r="2" fill="#F3CBC7" opacity=".8"/>
+    </symbol>
+    <symbol id="petal" viewBox="0 0 24 24">
+      <path d="M12 2 C17 6, 20 11, 16 18 C13 22, 8 21, 7 16 C6 11, 9 6, 12 2 Z" fill="#F3C9C5"/>
+    </symbol>
+    <symbol id="ic-cal" viewBox="0 0 24 24">
+      <rect x="3.5" y="5.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M3.5 10 H20.5 M8 3.5 V7.5 M16 3.5 V7.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="12" cy="15" r="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-pin" viewBox="0 0 24 24">
+      <path d="M12 21 C12 21 19 14.6 19 9.8 A7 7 0 0 0 5 9.8 C5 14.6 12 21 12 21 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="12" cy="9.8" r="2.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="ic-cam" viewBox="0 0 24 24">
+      <path d="M4 8.5 H7.2 L8.8 6 H15.2 L16.8 8.5 H20 A1.5 1.5 0 0 1 21.5 10 V18 A1.5 1.5 0 0 1 20 19.5 H4 A1.5 1.5 0 0 1 2.5 18 V10 A1.5 1.5 0 0 1 4 8.5 Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="12" cy="13.8" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ 封面：信封 ============ -->
+<div class="cover" id="cover">
+  <svg class="petal p1"><use href="#petal"/></svg>
+  <svg class="petal p2"><use href="#petal"/></svg>
+  <svg class="petal p3"><use href="#petal"/></svg>
+
+  <div class="cover-head">GRADUATION INVITATION · 2026</div>
+
+  <section class="envelope" aria-label="毕业照拍摄邀请函信封">
+    <svg class="sprig tl"><use href="#sprig"/></svg>
+    <svg class="sprig br"><use href="#sprig"/></svg>
+
+    <div class="env-inner">
+      <svg class="crest"><use href="#crest"/></svg>
+      <div class="env-kicker">GRADUATION INVITATION</div>
+      <h1 class="env-title">毕业照拍摄邀请函</h1>
+      <div class="env-sub">定格青春 · 缺你不可</div>
+      <svg class="env-divider"><use href="#orn"/></svg>
+
+      <label class="to-line" for="toName">
+        <span class="to-label">致</span>
+        <input id="toName" type="text" maxlength="12" placeholder="写下 TA 的名字" autocomplete="off" enterkeyhint="done">
+        <span class="to-suffix">亲启</span>
+      </label>
+      <div class="env-tip">写上名字，这封信就只属于 TA</div>
+      <button class="linkish" id="copyLink" type="button" hidden>复制 TA 的专属链接</button>
+
+      <div class="seal-wrap">
+        <button class="seal" id="seal" type="button" aria-label="长按火漆印，拆开这封信">
+          <svg class="seal-ring" viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="56"/>
+            <circle class="ring-prog" id="ringProg" cx="60" cy="60" r="56"/>
+          </svg>
+          <span class="seal-face">
+            <span class="seal-char">启</span>
+            <span class="seal-year">2026</span>
+          </span>
+        </button>
+        <div class="seal-hint" id="sealHint">长按火漆印 · 拆开这封信</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cover-foot">工程学院23级工程造价1班 · 乔新岩 敬邀</div>
+</div>
+
+<!-- ============ 信纸 ============ -->
+<main class="letter" id="letter">
+
+  <!-- 正页 -->
+  <article class="paper">
+    <div class="p-corners">
+      <svg class="sprig tl"><use href="#sprig"/></svg>
+      <svg class="sprig br"><use href="#sprig"/></svg>
+    </div>
+
+    <div class="kicker">GRADUATION INVITATION</div>
+    <svg class="crest"><use href="#crest"/></svg>
+    <h1>毕业照拍摄邀请函</h1>
+    <div class="subtitle">定格青春 · 缺你不可</div>
+    <svg class="orn"><use href="#orn"/></svg>
+
+    <p class="greet">亲爱的<span id="greetName">朋友</span>：</p>
+
+    <p class="body">岁月不居，时节如流。很庆幸在最好的年纪认识你——一起吹过的晚风、聊到很晚的天、说走就走的见面，都是我这几年里很珍贵的片段。那些同频的时刻，我一直都记得。</p>
+
+    <p class="body">骊歌将起，行囊待发。在挥手告别之前，我想穿上学士服，和你拍几张只属于我们的合影。12 月 28 日是我的毕业照拍摄日，诚邀你过来——这次不站班级队列，也不用当谁的背景板，镜头里只有我身边的你。</p>
+
+    <section class="info-card" aria-label="活动信息">
+      <div class="cd-bar" id="countdown">
+        <span class="cd-label">距合影还有</span><span class="cd-num">— 天 — 时 — 分 — 秒</span>
+      </div>
+      <div class="info-row rv">
+        <span class="info-ico"><svg><use href="#ic-cal"/></svg></span>
+        <span class="info-txt">
+          <span class="info-label">拍摄时间</span>
+          <span class="info-val">2026年12月28日（星期一）14:30—14:40</span>
+        </span>
+      </div>
+      <div class="info-row rv">
+        <span class="info-ico"><svg><use href="#ic-pin"/></svg></span>
+        <span class="info-txt">
+          <span class="info-label">拍摄地点</span>
+          <span class="info-val">福建江夏学院图书馆东南门</span>
+        </span>
+      </div>
+      <div class="info-row rv">
+        <span class="info-ico"><svg><use href="#ic-cam"/></svg></span>
+        <span class="info-txt">
+          <span class="info-label">拍摄内容</span>
+          <span class="info-val">和我的单独合影 · 毕业留念</span>
+        </span>
+      </div>
+    </section>
+
+    <p class="body">纸短情长，不尽依依。期待在快门按下的那一刻，与你并肩而立，让美好定格成永恒。</p>
+
+    <div class="sign">
+      <div class="s1">工程学院23级工程造价1班</div>
+      <div class="s2">乔新岩　敬邀</div>
+      <div class="s3">2026年12月21日</div>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="toDraw" type="button">翻到背面 · 刮一张上上签</button>
+      <button class="btn btn-ghost" id="copyInfo" type="button">复制时间地点</button>
+    </div>
+  </article>
+
+  <!-- 背面：我们的合影上上签（刮刮卡） -->
+  <section class="block" id="drawBlock">
+    <div class="kicker">SIDE B · 信纸背面</div>
+    <h2>我们的合影 · 上上签</h2>
+    <p class="lead">金箔下面，是 28 号我们单独合影的专属签：站哪儿拍、摆什么姿势。用手指刮开，刮开就作数，现场兑现。</p>
+    <svg class="orn"><use href="#orn"/></svg>
+
+    <div class="scratch-wrap">
+      <div class="scratch-card" id="scratchCard">
+        <div class="scratch-result" id="scratchResult">
+          <span class="sc-seal">上上签</span>
+          <div class="sc-kicker" id="scKicker">我们的合影上上签</div>
+          <div class="sc-seat" id="scSeat">图书馆门前 · 并肩站</div>
+          <div class="sc-note" id="scNote">肩挨着肩，背后是整面校名</div>
+          <div class="sc-title" id="scTitle">「比耶天王」</div>
+          <div class="sc-line"></div>
+          <p class="sc-desc" id="scDesc"></p>
+          <div class="sc-foot">12.28 现场兑现 · 不许赖账</div>
+        </div>
+        <canvas class="scratch-cv" id="scratchCv" aria-label="金箔刮刮卡：手指来回刮开，查看你的合影上上签"></canvas>
+        <span class="scratch-shine" id="scratchShine" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <p class="mini" id="scratchHint">按住金箔左右来回刮 · 刮开四成自动揭晓</p>
+    <div class="scratch-links">
+      <button class="text-btn" id="revealDirect" type="button">不想刮？直接揭开</button>
+      <div class="draw-actions" id="scratchActions" hidden>
+        <button class="btn btn-primary" id="againBtn" type="button">再 刮 一 张</button>
+        <button class="btn btn-ghost" id="goRsvp" type="button">去回执 · 告诉我会来</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 赴约回执 -->
+  <section class="block" id="rsvpBlock">
+    <div class="kicker">RSVP · 赴约回执</div>
+    <h2>你来吗？</h2>
+    <p class="lead">选一个答案，生成你的专属回执，长按保存发给我，就算正式答应。</p>
+    <svg class="orn"><use href="#orn"/></svg>
+
+    <label class="rs-name" for="rsName">
+      <span>我是</span>
+      <input id="rsName" type="text" maxlength="10" placeholder="你的名字" autocomplete="off" enterkeyhint="done">
+      <span>来赴约的</span>
+    </label>
+
+    <div class="rs-choices" id="rsChoices">
+      <button class="btn btn-primary btn-block" data-rsvp="yes" type="button">我一定准时到</button>
+      <button class="btn btn-ghost btn-block" data-rsvp="maybe" type="button">尽量赶到，先替我留个位置</button>
+    </div>
+
+    <div class="poster" id="poster" hidden>
+      <img id="receiptImg" alt="赴约回执海报">
+      <p class="poster-hint"><b>长按上方图片保存</b>，发给我就算正式答应</p>
+      <div class="poster-actions">
+        <button class="btn btn-ghost" id="copyReceipt" type="button">复制赴约文案</button>
+        <button class="btn btn-ghost" id="rechoose" type="button">重新选择</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">工程学院23级工程造价1班 · 2026 毕业季<br>愿此去前程似锦，再相逢依然如故</div>
+</main>
+
+<canvas id="posterCanvas" width="750" height="1080" style="display:none" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- 基础工具 ---------- */
+  var $ = function(id){ return document.getElementById(id); };
+  var toastTimer = 0;
+  function toast(msg){
+    var t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1900);
+  }
+  function cut(str, n){ return Array.from(String(str || '')).slice(0, n).join(''); }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext !== false) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly','');
+      ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  /* ---------- 名字 & 专属链接 ---------- */
+  var params = new URLSearchParams(location.search);
+  var toName = cut((params.get('to') || '').trim(), 12);
+  var BASE_TITLE = '毕业照拍摄邀请函 · 想和你合个影';
+  var toInput = $('toName');
+  var greetName = $('greetName');
+  var rsName = $('rsName');
+  var copyLink = $('copyLink');
+  var isHttp = /^https?:$/i.test(location.protocol);
+
+  function syncName(){
+    toName = cut(toInput.value.trim(), 12);
+    greetName.textContent = toName ? '朋友，' + toName : '朋友';
+    document.title = toName ? toName + '的毕业照邀请函 · 想和你合个影' : BASE_TITLE;
+    var scK = document.getElementById('scKicker');
+    if (scK) scK.textContent = (toName ? toName + '的' : '我们的') + '合影上上签';
+    if (!rsName.dataset.touched) rsName.value = toName;
+  }
+  if (toName) toInput.value = toName;
+  syncName();
+  if (isHttp) copyLink.hidden = false;
+
+  toInput.addEventListener('input', syncName);
+  rsName.addEventListener('input', function(){ rsName.dataset.touched = '1'; });
+
+  copyLink.addEventListener('click', function(){
+    var n = toInput.value.trim();
+    if (!n) { toast('先写下 TA 的名字，再复制链接'); toInput.focus(); return; }
+    var url = location.origin + location.pathname + '?to=' + encodeURIComponent(n);
+    copyText(url).then(function(ok){ toast(ok ? '专属链接已复制，发给 ' + n + ' 就行' : '复制失败，请手动复制地址栏链接'); });
+  });
+
+  /* ---------- 长按火漆印拆信 ---------- */
+  var cover = $('cover');
+  var seal = $('seal');
+  var ring = $('ringProg');
+  var hint = $('sealHint');
+  var C = 351.86;
+  var HOLD = 850;
+  var holding = false, opened = false, rafId = 0, holdStart = 0;
+
+  function tick(){
+    if (!holding) return;
+    var p = Math.min(1, (performance.now() - holdStart) / HOLD);
+    ring.style.strokeDashoffset = String(C * (1 - p));
+    if (p >= 1) { finishHold(); return; }
+    rafId = requestAnimationFrame(tick);
+  }
+  function startHold(e){
+    if (opened) return;
+    if (e.type === 'pointerdown' && e.button !== undefined && e.button !== 0) return;
+    if (e.cancelable) e.preventDefault();
+    holding = true;
+    holdStart = performance.now();
+    seal.classList.add('holding');
+    hint.textContent = '别松手，信快拆开了…';
+    try { if (navigator.vibrate) navigator.vibrate(10); } catch(err){}
+    rafId = requestAnimationFrame(tick);
+  }
+  function cancelHold(){
+    if (!holding || opened) return;
+    holding = false;
+    cancelAnimationFrame(rafId);
+    seal.classList.remove('holding');
+    ring.style.strokeDashoffset = String(C);
+    hint.textContent = '长按火漆印 · 拆开这封信';
+  }
+  function finishHold(){
+    holding = false;
+    opened = true;
+    cancelAnimationFrame(rafId);
+    seal.classList.remove('holding');
+    seal.classList.add('done');
+    ring.style.strokeDashoffset = '0';
+    hint.textContent = '火漆已启 · 见字如面';
+    try { if (navigator.vibrate) navigator.vibrate([15, 40, 25]); } catch(err){}
+    setTimeout(openLetter, 420);
+  }
+  function openLetter(){
+    document.body.classList.add('opened');
+    cover.classList.add('opened');
+    cover.setAttribute('aria-hidden', 'true');
+    window.scrollTo(0, 0);
+    setTimeout(revealAll, 700);
+  }
+  seal.addEventListener('pointerdown', startHold);
+  seal.addEventListener('pointerup', cancelHold);
+  seal.addEventListener('pointercancel', cancelHold);
+  seal.addEventListener('pointerleave', cancelHold);
+  seal.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  seal.addEventListener('keydown', function(e){
+    if ((e.key === 'Enter' || e.key === ' ') && !e.repeat && !opened) {
+      e.preventDefault();
+      holding = true; holdStart = performance.now();
+      seal.classList.add('holding');
+      hint.textContent = '别松手，信快拆开了…';
+      rafId = requestAnimationFrame(tick);
+    }
+  });
+  seal.addEventListener('keyup', cancelHold);
+
+  /* ---------- 倒计时 ---------- */
+  var target = new Date('2026-12-28T14:30:00+08:00').getTime();
+  var cdEl = $('countdown');
+  function tickCd(){
+    var diff = target - Date.now();
+    if (diff <= 0) {
+      cdEl.innerHTML = '<span class="cd-live">合影时间已到 · 快来找我拍合影！</span>';
+      return false;
+    }
+    var d = Math.floor(diff / 86400000);
+    var h = Math.floor(diff / 3600000) % 24;
+    var m = Math.floor(diff / 60000) % 60;
+    var s = Math.floor(diff / 1000) % 60;
+    cdEl.innerHTML = '<span class="cd-label">距合影还有</span><span class="cd-num">' + d + ' 天 ' + pad(h) + ' : ' + pad(m) + ' : ' + pad(s) + '</span>';
+    return true;
+  }
+  if (tickCd()) { var cdTimer = setInterval(function(){ if (!tickCd()) clearInterval(cdTimer); }, 1000); }
+
+  /* ---------- 滚动出现 ---------- */
+  var rvEls = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  function revealAll(){
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.15 });
+      rvEls.forEach(function(el){ io.observe(el); });
+    } else {
+      rvEls.forEach(function(el){ el.classList.add('in'); });
+    }
+  }
+
+  /* ---------- 复制时间地点 ---------- */
+  $('copyInfo').addEventListener('click', function(){
+    var txt = '毕业照拍摄邀请\n时间：2026年12月28日（星期一）14:30—14:40\n地点：福建江夏学院图书馆东南门\n内容：和我的单独合影 · 毕业留念';
+    copyText(txt).then(function(ok){ toast(ok ? '时间地点已复制，发给朋友吧' : '复制失败，请长按手动复制'); });
+  });
+
+  /* ---------- 跳转到刮刮卡 ---------- */
+  $('toDraw').addEventListener('click', function(){
+    var el = $('drawBlock');
+    if (el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* ---------- 我们的合影 · 上上签（刮刮卡） ---------- */
+  var POSES = [
+    { t: '比耶天王', d: '快门响起的瞬间，两个人一起朝镜头比耶，手举得越高越好，笑得最大声。' },
+    { t: '一起起飞', d: '数到“一”同时起跳，抓拍腾空的那一帧——看谁跳得更高、表情更放飞。' },
+    { t: '拼个爱心', d: '各伸一只手，在两人中间拼出一整颗爱心，镜头稍稍放低更出片。' },
+    { t: '复古板脸', d: '两个人一起板起脸装严肃三秒钟，谁先憋不住笑，这张就归谁保管。' },
+    { t: '背靠背回眸', d: '先背靠背站好，听到“回头”一起转身，抓拍转身的那半秒，谁先笑谁最上镜。' },
+    { t: '互相抱拳', d: '对视抱拳行个江湖礼：“后会有期，江湖再见。”最配不在一个班的我们。' },
+    { t: '证件挡脸', d: '各自举起学生证挡住半张脸，只露出一双笑弯的眼，多年后翻出来还是会笑。' },
+    { t: '双向奔赴', d: '两个人从两侧小跑向对方，抓拍快要撞个满怀的那一瞬，动感拉满。' }
+  ];
+  var SC_SEATS = [
+    { t: '图书馆门前 · 并肩站', n: '肩挨着肩，背后是整面校名' },
+    { t: '台阶上 · 一高一低', n: '一个上一级、一个下一级，画面立刻有层次' },
+    { t: '东南门口 · 一左一右', n: '拿门框当画框，把两个人都框进去' },
+    { t: '树荫下 · 逆光', n: '让太阳在身后，发梢会有一圈金边' },
+    { t: '路边 · 边走边拍', n: '并排往前走三步，抓拍最自然的那一帧' },
+    { t: '台阶前 · 一蹲一站', n: '一个蹲一个站，杂志感直接拉满' },
+    { t: '校名石旁 · 站直', n: '最正式的一张，留着压箱底' },
+    { t: '转角 · 探头合照', n: '一起从墙后探出头，谁先笑场谁输' },
+    { t: '空地上 · 转个圈', n: '拎起衣角转半圈，抓拍笑得最开的那一秒' }
+  ];
+  var SC_SERIF = '"STZhongsong","华文中宋","Noto Serif SC","Songti SC","STSong","SimSun",serif';
+  var SC_SANS = '"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif';
+  var SC_HINT = '按住金箔左右来回刮 · 刮开四成自动揭晓';
+
+  var scCard = $('scratchCard'), scCv = $('scratchCv'), scShine = $('scratchShine');
+  var scSeat = $('scSeat'), scNote = $('scNote'), scTitle = $('scTitle'), scDesc = $('scDesc');
+  var scHintEl = $('scratchHint'), scDirect = $('revealDirect'), scActions = $('scratchActions');
+  var scAgain = $('againBtn'), scGo = $('goRsvp');
+  var fctx = scCv.getContext('2d');
+  var scRevealed = false, scDrawing = false, scLast = null, scMoves = 0;
+  var scLastSeat = -1, scLastPose = -1, scW = 0, scH = 0, scDpr = 1;
+
+  function scPick(len, last){
+    var i;
+    do { i = Math.floor(Math.random() * len); } while (i === last && len > 1);
+    return i;
+  }
+  function scNewSlip(){
+    var si = scPick(SC_SEATS.length, scLastSeat);
+    var pi = scPick(POSES.length, scLastPose);
+    scLastSeat = si; scLastPose = pi;
+    scSeat.textContent = SC_SEATS[si].t;
+    scNote.textContent = SC_SEATS[si].n;
+    scTitle.textContent = '「' + POSES[pi].t + '」';
+    scDesc.textContent = POSES[pi].d;
+  }
+  function scSparkle(g, x, y, s){
+    g.beginPath();
+    g.moveTo(x, y - s); g.quadraticCurveTo(x, y, x + s, y); g.quadraticCurveTo(x, y, x, y + s);
+    g.quadraticCurveTo(x, y, x - s, y); g.quadraticCurveTo(x, y, x, y - s); g.closePath(); g.fill();
+  }
+
+  function drawFoil(){
+    var rect = scCv.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    scW = Math.round(rect.width); scH = Math.round(rect.height);
+    scDpr = Math.min(window.devicePixelRatio || 1, 2);
+    scCv.width = Math.round(scW * scDpr);
+    scCv.height = Math.round(scH * scDpr);
+    var g = fctx, w = scW, h = scH;
+    g.setTransform(scDpr, 0, 0, scDpr, 0, 0);
+    g.globalCompositeOperation = 'source-over';
+    g.clearRect(0, 0, w, h);
+
+    // 金箔底
+    var base = g.createLinearGradient(0, 0, w * .9, h);
+    base.addColorStop(0, '#E8C98F'); base.addColorStop(.26, '#F5DFB4'); base.addColorStop(.5, '#D2A35B');
+    base.addColorStop(.74, '#ECCD96'); base.addColorStop(1, '#BE8D4A');
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+
+    // 斜向高光
+    var sheen = g.createLinearGradient(0, h * .05, w, h * .5);
+    sheen.addColorStop(0, 'rgba(255,252,240,0)'); sheen.addColorStop(.42, 'rgba(255,252,240,.36)');
+    sheen.addColorStop(.56, 'rgba(255,252,240,.06)'); sheen.addColorStop(1, 'rgba(255,252,240,0)');
+    g.fillStyle = sheen; g.fillRect(0, 0, w, h);
+
+    // 金箔颗粒与星点
+    var seed = 20261228;
+    function rnd(){ seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; }
+    var i, x, y, r;
+    for (i = 0; i < 180; i++){
+      x = rnd() * w; y = rnd() * h; r = rnd() * 1.4 + .3;
+      g.fillStyle = rnd() > .5 ? 'rgba(255,250,236,' + (0.1 + rnd() * 0.35) + ')' : 'rgba(110,76,30,' + (0.05 + rnd() * 0.16) + ')';
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill();
+    }
+    for (i = 0; i < 10; i++){
+      g.fillStyle = 'rgba(255,251,238,' + (0.45 + rnd() * .35) + ')';
+      scSparkle(g, rnd() * w, rnd() * h, 1.8 + rnd() * 2.6);
+    }
+
+    // 双线细框
+    g.strokeStyle = 'rgba(255,250,236,.55)'; g.lineWidth = 1;
+    rr(g, 9.5, 9.5, w - 19, h - 19, 8); g.stroke();
+    g.strokeStyle = 'rgba(110,76,30,.24)';
+    rr(g, 13.5, 13.5, w - 27, h - 27, 7); g.stroke();
+
+    // 文案
+    var canLS = 'letterSpacing' in g;
+    g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    if (canLS) g.letterSpacing = '3px';
+    g.fillStyle = 'rgba(42,66,53,.82)'; g.font = '600 9.5px ' + SC_SERIF;
+    g.fillText('GRADUATION · 2026', w / 2 + 1.5, 72);
+    if (canLS) g.letterSpacing = '2px';
+    g.fillStyle = '#263F33'; g.font = '700 25px ' + SC_SERIF;
+    g.fillText('刮开这张', w / 2 + 1, 126);
+    g.fillText('合影上上签', w / 2 + 1, 160);
+    if (canLS) g.letterSpacing = '0px';
+
+    g.strokeStyle = 'rgba(72,52,22,.5)'; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(w / 2 - 46, 182); g.lineTo(w / 2 - 12, 182); g.stroke();
+    g.beginPath(); g.moveTo(w / 2 + 12, 182); g.lineTo(w / 2 + 46, 182); g.stroke();
+    g.save(); g.translate(w / 2, 182); g.rotate(Math.PI / 4);
+    g.strokeStyle = 'rgba(72,52,22,.6)'; g.strokeRect(-3, -3, 6, 6); g.restore();
+
+    g.fillStyle = '#47341B'; g.font = '600 11.5px ' + SC_SANS;
+    g.fillText('手指左右来回刮开金箔，看看 28 号', w / 2, 212);
+    g.fillText('我们站哪儿、摆什么姿势', w / 2, 230);
+
+    var cw = 138, cx = (w - cw) / 2, cy = 252, chh = 34;
+    rr(g, cx, cy, cw, chh, 17); g.fillStyle = 'rgba(28,57,47,.9)'; g.fill();
+    g.fillStyle = '#F6E9CE'; g.font = '600 12px ' + SC_SANS;
+    g.fillText('按住 · 左右来回刮', w / 2, cy + 22);
+
+    g.fillStyle = 'rgba(71,52,27,.72)'; g.font = '500 9.5px ' + SC_SANS;
+    g.fillText('一人一张 · 刮开作数 · 现场兑现', w / 2, cy + 58);
+  }
+
+  function scPos(e){
+    var r = scCv.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  function scScratch(p){
+    var g = fctx;
+    g.globalCompositeOperation = 'destination-out';
+    g.lineCap = 'round'; g.lineJoin = 'round'; g.lineWidth = 46;
+    if (scLast){
+      g.beginPath(); g.moveTo(scLast.x, scLast.y); g.lineTo(p.x, p.y); g.stroke();
+    }
+    g.beginPath(); g.arc(p.x, p.y, 23, 0, Math.PI * 2); g.fill();
+    scLast = p;
+  }
+  function scRatio(){
+    try{
+      var step = 14, total = 0, clear = 0;
+      var img = fctx.getImageData(0, 0, scCv.width, scCv.height).data;
+      var rw = scCv.width, rh = scCv.height;
+      var xs = Math.max(1, Math.round(step * scDpr)), ys = Math.max(1, Math.round(step * scDpr));
+      for (var y = ys; y < rh; y += ys){
+        for (var x = xs; x < rw; x += xs){
+          total++;
+          if (img[(y * rw + x) * 4 + 3] < 60) clear++;
+        }
+      }
+      return total ? clear / total : 0;
+    }catch(err){ return 0; }
+  }
+
+  function revealSlip(){
+    if (scRevealed) return;
+    scRevealed = true; scDrawing = false; scLast = null;
+    scCard.classList.add('revealed');
+    scCv.classList.add('gone');
+    scCv.style.pointerEvents = 'none';
+    if (scShine) scShine.classList.add('off');
+    scHintEl.textContent = '金箔已刮开 · 28 号现场凭这张签兑现';
+    scDirect.hidden = true;
+    scActions.hidden = false;
+    try { if (navigator.vibrate) navigator.vibrate([12, 30, 18]); } catch(err){}
+    setTimeout(function(){ if (scRevealed) scCv.hidden = true; }, 620);
+  }
+  function resetSlip(){
+    scRevealed = false; scDrawing = false; scLast = null; scMoves = 0;
+    scNewSlip();
+    scCard.classList.remove('revealed');
+    scCv.hidden = false;
+    scCv.classList.remove('gone');
+    scCv.style.pointerEvents = '';
+    if (scShine) scShine.classList.remove('off');
+    void scCv.offsetWidth;
+    drawFoil();
+    scHintEl.textContent = SC_HINT;
+    scActions.hidden = true;
+    scDirect.hidden = false;
+  }
+
+  scCv.addEventListener('pointerdown', function(e){
+    if (scRevealed) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    scDrawing = true; scLast = null;
+    if (scShine) scShine.classList.add('off');
+    try { scCv.setPointerCapture(e.pointerId); } catch(err){}
+    scScratch(scPos(e));
+  });
+  scCv.addEventListener('pointermove', function(e){
+    if (!scDrawing || scRevealed) return;
+    scScratch(scPos(e));
+    scMoves++;
+    if (scMoves % 4 === 0 && scRatio() >= 0.4) revealSlip();
+  });
+  function endScratch(){
+    if (!scDrawing) return;
+    scDrawing = false; scLast = null;
+    if (!scRevealed && scRatio() >= 0.34) revealSlip();
+  }
+  scCv.addEventListener('pointerup', endScratch);
+  scCv.addEventListener('pointercancel', endScratch);
+  scCv.addEventListener('pointerleave', endScratch);
+  scCv.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+
+  scAgain.addEventListener('click', resetSlip);
+  scDirect.addEventListener('click', revealSlip);
+  scGo.addEventListener('click', function(){
+    var el = $('rsvpBlock');
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  scHintEl.textContent = SC_HINT;
+  scNewSlip();
+  drawFoil();
+
+  var scResizeTimer = 0;
+  window.addEventListener('resize', function(){
+    clearTimeout(scResizeTimer);
+    scResizeTimer = setTimeout(function(){
+      if (scRevealed) return;
+      var w = Math.round(scCv.getBoundingClientRect().width);
+      if (w && w !== scW) drawFoil();
+    }, 220);
+  });
+
+  /* ---------- 赴约回执 ---------- */
+  var choicesEl = $('rsChoices'), posterEl = $('poster'), receiptImg = $('receiptImg');
+  var cv = $('posterCanvas'), ctx = cv.getContext('2d');
+  var W = 750, H = 1080;
+  var currentRs = null;
+  var SERIF = '"STZhongsong","华文中宋","Noto Serif SC","Songti SC","STSong","SimSun",serif';
+
+  function rr(c, x, y, w, h, r){
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
+    c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r);
+    c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y);
+    c.closePath();
+  }
+  function setFont(size, weight, ls){
+    ctx.font = (weight || 600) + ' ' + size + 'px ' + SERIF;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = (ls || 0) + 'px';
+  }
+  function ctext(text, y, size, weight, color, ls){
+    setFont(size, weight, ls || 0);
+    ctx.fillStyle = color;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(text, W / 2, y);
+  }
+  function fitSize(text, maxW, startSize, weight){
+    var size = startSize;
+    for (var k = 0; k < 12; k++){
+      setFont(size, weight, 0);
+      if (ctx.measureText(text).width <= maxW) break;
+      size -= 2;
+    }
+    return size;
+  }
+
+  function buildReceipt(name, val){
+    var yes = val === 'yes';
+    var reply = yes ? '我一定到！' : '尽量赶到，留个位置';
+    var hash = 0;
+    for (var i = 0; i < name.length; i++) hash = (hash * 31 + name.codePointAt(i)) >>> 0;
+    var serial = 'NO. 23-' + (hash % 90 + 10);
+
+    ctx.clearRect(0, 0, W, H);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+
+    // 纸底
+    ctx.fillStyle = '#FCF6E8';
+    ctx.fillRect(0, 0, W, H);
+    // 细纹
+    ctx.strokeStyle = 'rgba(195,154,91,.14)';
+    ctx.lineWidth = 1;
+    for (var y = 60; y < H; y += 46){
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    // 双线框
+    ctx.strokeStyle = '#C39A5B';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(26, 26, W - 52, H - 52);
+    ctx.strokeStyle = 'rgba(195,154,91,.68)';
+    ctx.lineWidth = 1.2;
+    ctx.strokeRect(40, 40, W - 80, H - 80);
+
+    // 四角小菱形
+    [[26,26],[W-26,26],[26,H-26],[W-26,H-26]].forEach(function(pt){
+      ctx.save();
+      ctx.translate(pt[0], pt[1]);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = '#FCF6E8';
+      ctx.fillRect(-7, -7, 14, 14);
+      ctx.strokeStyle = '#C39A5B';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-5.5, -5.5, 11, 11);
+      ctx.restore();
+    });
+
+    // 顶部
+    ctext('GRADUATION PHOTO · 2026', 112, 20, 600, '#8D6A36', 6);
+    ctext('赴约回执', 212, 72, 700, '#1C392F', 14);
+    ctext('我们的合影 · 毕业留念', 262, 24, 600, '#8D6A36', 4);
+
+    // 分隔线
+    ctx.strokeStyle = '#C39A5B';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(215, 298); ctx.lineTo(350, 298); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(400, 298); ctx.lineTo(535, 298); ctx.stroke();
+    ctx.save();
+    ctx.translate(375, 298); ctx.rotate(Math.PI / 4);
+    ctx.strokeRect(-5.5, -5.5, 11, 11);
+    ctx.restore();
+    ctx.fillStyle = '#C39A5B';
+    ctx.beginPath(); ctx.arc(359, 298, 2.4, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(391, 298, 2.4, 0, Math.PI * 2); ctx.fill();
+
+    // 致 XXX
+    setFont(26, 600, 0);
+    ctx.fillStyle = '#8D6A36';
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText('致', 112, 422);
+    var size = fitSize(name, 240, 48, 700);
+    setFont(size, 700, 2);
+    ctx.fillStyle = '#1C392F';
+    ctx.fillText(name, 168, 426);
+    var nw = ctx.measureText(name).width;
+    setFont(28, 600, 2);
+    ctx.fillStyle = '#3B5449';
+    ctx.fillText('亲启', 168 + nw + 16, 424);
+
+    // 邮戳
+    ctx.save();
+    ctx.translate(626, 398);
+    ctx.rotate(-0.24);
+    ctx.strokeStyle = '#B2503F';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, 54, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    setFont(24, 700, 3);
+    ctx.fillStyle = '#B2503F';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('已签收', 0, 1);
+    ctx.restore();
+
+    // 答复
+    var rSize = fitSize(reply, 610, 58, 700);
+    setFont(rSize, 700, 3);
+    ctx.fillStyle = '#1C392F';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillText(reply, W / 2, 548);
+    ctext('答复已盖章 · 12月28日见', 596, 24, 600, '#6E7F76', 3);
+
+    // 绿色信息块
+    rr(ctx, 64, 636, W - 128, 212, 22);
+    ctx.fillStyle = '#1C392F';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(227,192,131,.45)';
+    ctx.lineWidth = 1.2;
+    rr(ctx, 74, 646, W - 148, 192, 16);
+    ctx.stroke();
+    ctext('12月28日（周一）14:30—14:40', 704, 33, 700, '#FBF3E2', 1);
+    ctext('福建江夏学院 · 图书馆东南门', 754, 28, 600, '#E3C083', 2);
+    ctext('和我的单独合影 · 毕业留念', 800, 23, 600, '#BFD0C6', 2);
+
+    // 回执编号 & 日期
+    setFont(21, 600, 1);
+    ctx.fillStyle = '#8D6A36';
+    ctx.textAlign = 'left';
+    ctx.fillText('回执编号 ' + serial, 72, 902);
+    ctx.textAlign = 'right';
+    ctx.fillText('2026.12.28', W - 72, 902);
+
+    // 虚线
+    ctx.strokeStyle = 'rgba(141,106,54,.55)';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([7, 7]);
+    ctx.beginPath(); ctx.moveTo(62, 934); ctx.lineTo(W - 62, 934); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // 落款
+    ctext('乔新岩 · 敬邀', 992, 26, 600, '#1C392F', 3);
+    ctext('长按保存 · 发给我 · 就算正式赴约', 1032, 18, 500, '#8D6A36', 3);
+
+    return {
+      reply: reply,
+      serial: serial,
+      url: cv.toDataURL('image/png')
+    };
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-rsvp]'), function(btn){
+    btn.addEventListener('click', function(){
+      var name = cut(rsName.value.trim(), 10);
+      if (!name) { toast('先写上你的名字，回执才作数'); rsName.focus(); return; }
+      if (!rsName.dataset.touched) rsName.dataset.touched = '1';
+      var val = btn.getAttribute('data-rsvp');
+      var out = buildReceipt(name, val);
+      currentRs = { name: name, reply: out.reply, serial: out.serial };
+      receiptImg.src = out.url;
+      choicesEl.hidden = true;
+      posterEl.hidden = false;
+      try { if (navigator.vibrate) navigator.vibrate(12); } catch(err){}
+      setTimeout(function(){
+        if (posterEl.scrollIntoView) posterEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    });
+  });
+
+  $('copyReceipt').addEventListener('click', function(){
+    if (!currentRs) return;
+    var txt = '【毕业照赴约回执 · ' + currentRs.serial + '】' + currentRs.name + '：' + currentRs.reply.replace(/[！。!]+$/, '') + '！12月28日（周一）14:30—14:40，福建江夏学院图书馆东南门，不见不散。';
+    copyText(txt).then(function(ok){ toast(ok ? '赴约文案已复制，发给我吧' : '复制失败，请长按图片保存'); });
+  });
+
+  $('rechoose').addEventListener('click', function(){
+    posterEl.hidden = true;
+    choicesEl.hidden = false;
+    receiptImg.removeAttribute('src');
+    currentRs = null;
+  });
+
+})();
+</script>
+</body>
+</html>
